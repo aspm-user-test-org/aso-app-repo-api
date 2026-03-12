@@ -34,7 +34,7 @@ jobs:
         name: Register the artifact
         uses: cloudbees-io/register-build-artifact@v2
         with:
-          name: qa-go-repo
+          name: qa-go-repo-cp
           version: 0.1
           url: 020229604682.dkr.ecr.us-east-1.amazonaws.com/throwaway/actions/vulnerable-image:0.1
 
@@ -42,7 +42,7 @@ jobs:
         uses: docker://alpine:latest
         shell: sh
         run: |
-          echo "artifact ID for qa-go-repo:${{ cloudbees.version }} is: ${{ steps.register-artifact.outputs.artifact-id }}"
+          echo "artifact ID for qa-go-repo-cp:${{ cloudbees.version }} is: ${{ steps.register-artifact.outputs.artifact-id }}"
 
       - id: upload-binary
         name: Upload binary using action
